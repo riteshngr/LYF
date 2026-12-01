@@ -15,6 +15,9 @@ interface RewardDao {
     @Query("SELECT * FROM rewards ORDER BY goldCost ASC, id ASC")
     fun observeAllRewards(): Flow<List<RewardEntity>>
 
+    @Query("SELECT COUNT(*) FROM rewards")
+    suspend fun getRewardCount(): Int
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertReward(reward: RewardEntity): Long
 

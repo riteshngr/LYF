@@ -429,7 +429,7 @@ fun TaskEditorSheet(
     }
     var xpText by remember { mutableStateOf((initialTask?.xpReward ?: difficulty.defaultXp).toString()) }
     var goldText by remember { mutableStateOf((initialTask?.goldReward ?: difficulty.defaultGold).toString()) }
-    var dueDateMillis by remember { mutableStateOf(initialTask?.dueDateMillis ?: DateUtils.startOfDayMillis()) }
+    var dueDateMillis by remember { mutableStateOf<Long?>(initialTask?.dueDateMillis ?: DateUtils.startOfDayMillis()) }
     var enableReminder by remember { mutableStateOf(initialTask?.reminderMillis != null) }
 
     val selectedSkillIds = remember {

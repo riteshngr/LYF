@@ -141,7 +141,7 @@ fun SkillsScreen(
                                         }
                                     }
                                     Text(
-                                        text = "Level ${skill.level} â€¢ ${skill.totalXp} Total XP",
+                                        text = "Level ${skill.level} • ${skill.totalXp} Total XP",
                                         style = MaterialTheme.typography.labelMedium,
                                         color = accent
                                     )
@@ -208,7 +208,7 @@ fun SkillsScreen(
                             Spacer(modifier = Modifier.height(4.dp))
                             item.recentCompletions.forEach { comp ->
                                 Text(
-                                    text = "â€¢ ${comp.taskTitle} (${DateUtils.formatShortDate(comp.completedAtMillis)})",
+                                    text = "• ${comp.taskTitle} (${DateUtils.formatShortDate(comp.completedAtMillis)})",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = LifeQuestColors.TextSecondary
                                 )

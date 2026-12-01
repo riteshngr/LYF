@@ -119,7 +119,7 @@ fun CalendarScreen(
                             color = LifeQuestColors.TextPrimary
                         )
                         Text(
-                            text = "${state.tasksForSelectedDate.size} quests â€¢ ${state.habitsForSelectedDate.size} habits scheduled",
+                            text = "${state.tasksForSelectedDate.size} quests • ${state.habitsForSelectedDate.size} habits scheduled",
                             style = MaterialTheme.typography.bodySmall,
                             color = LifeQuestColors.TextSecondary
                         )

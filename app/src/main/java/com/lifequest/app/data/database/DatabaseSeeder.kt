@@ -244,30 +244,32 @@ class DatabaseSeeder @Inject constructor(
             )
         }
 
-        rewardDao.insertAllRewards(
-            listOf(
-                RewardEntity(
-                    id = 1,
-                    title = "Watch One Movie",
-                    description = "Guilt-free movie night with snacks.",
-                    goldCost = 100,
-                    iconKey = "movie"
-                ),
-                RewardEntity(
-                    id = 2,
-                    title = "Buy Something Special",
-                    description = "Treat yourself to a small wish-list item.",
-                    goldCost = 250,
-                    iconKey = "shopping"
-                ),
-                RewardEntity(
-                    id = 3,
-                    title = "Take a Day Off",
-                    description = "Full recharge day with zero guilt.",
-                    goldCost = 500,
-                    iconKey = "spa"
+        if (rewardDao.getRewardCount() == 0) {
+            rewardDao.insertAllRewards(
+                listOf(
+                    RewardEntity(
+                        id = 1,
+                        title = "Watch One Movie",
+                        description = "Guilt-free movie night with snacks.",
+                        goldCost = 100,
+                        iconKey = "movie"
+                    ),
+                    RewardEntity(
+                        id = 2,
+                        title = "Buy Something Special",
+                        description = "Treat yourself to a small wish-list item.",
+                        goldCost = 250,
+                        iconKey = "shopping"
+                    ),
+                    RewardEntity(
+                        id = 3,
+                        title = "Take a Day Off",
+                        description = "Full recharge day with zero guilt.",
+                        goldCost = 500,
+                        iconKey = "spa"
+                    )
                 )
             )
-        )
+        }
     }
 }
