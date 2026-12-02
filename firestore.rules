@@ -1,0 +1,340 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model (LifeQuest - Cloud Firestore)
+// ===============================================================
+//
+// Document: users/{userId}
+//   - username: string (required, 1..60)
+//   - avatarIndex: int (required, 0..20)
+//   - level: int (required, >= 1)
+//   - currentXp: int (required, >= 0)
+//   - totalXp: int (required, >= 0)
+//   - gold: int (required, >= 0)
+//   - currentStreak: int (required, >= 0)
+//   - bestStreak: int (required, >= 0)
+//   - lastActiveEpochDay: int (required, >= 0)
+//   - createdAtMillis: int (required, >= 0, immutable on update)
+//   - updatedAtMillis: int (required, >= 0)
+//
+// Subcollection: users/{userId}/tasks/{taskId}
+// Subcollection: users/{userId}/skills/{skillId}
+// Subcollection: users/{userId}/habits/{habitId}
+// Subcollection: users/{userId}/habit_completions/{docId}
+// Subcollection: users/{userId}/rewards/{rewardId}
+// Subcollection: users/{userId}/reward_redemptions/{redemptionId}
+// Subcollection: users/{userId}/achievements/{key}
+// Subcollection: users/{userId}/task_completions/{completionId}
+// Subcollection: users/{userId}/daily_activities/{epochDay}
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidNullableInt(val) {
+      return val == null || val is int;
+    }
+
+    function isValidUserProfile(data) {
+      return hasOnlyAllowedFields([
+        'username', 'avatarIndex', 'level', 'currentXp', 'totalXp',
+        'gold', 'currentStreak', 'bestStreak', 'lastActiveEpochDay',
+        'createdAtMillis', 'updatedAtMillis'
+      ]) &&
+      hasRequiredFields([
+        'username', 'avatarIndex', 'level', 'currentXp', 'totalXp',
+        'gold', 'currentStreak', 'bestStreak', 'lastActiveEpochDay',
+        'createdAtMillis', 'updatedAtMillis'
+      ]) &&
+      isValidString(data.username, 1, 60) &&
+      data.avatarIndex is int && data.avatarIndex >= 0 && data.avatarIndex <= 20 &&
+      data.level is int && data.level >= 1 &&
+      data.currentXp is int && data.currentXp >= 0 &&
+      data.totalXp is int && data.totalXp >= 0 &&
+      data.gold is int && data.gold >= 0 &&
+      data.currentStreak is int && data.currentStreak >= 0 &&
+      data.bestStreak is int && data.bestStreak >= 0 &&
+      data.lastActiveEpochDay is int && data.lastActiveEpochDay >= 0 &&
+      data.createdAtMillis is int && data.createdAtMillis >= 0 &&
+      data.updatedAtMillis is int && data.updatedAtMillis >= 0;
+    }
+
+    function isValidTask(data) {
+      return hasOnlyAllowedFields([
+        'id', 'title', 'description', 'notes', 'difficulty', 'priority',
+        'category', 'dueDateMillis', 'reminderMillis', 'recurrence',
+        'xpReward', 'goldReward', 'isCompleted', 'completedAtMillis',
+        'subtasksSerialized', 'skillIdsCsv', 'createdAtMillis'
+      ]) &&
+      hasRequiredFields([
+        'id', 'title', 'description', 'notes', 'difficulty', 'priority',
+        'category', 'recurrence', 'xpReward', 'goldReward', 'isCompleted',
+        'subtasksSerialized', 'skillIdsCsv', 'createdAtMillis'
+      ]) &&
+      data.id is int && data.id >= 0 &&
+      isValidString(data.title, 1, 200) &&
+      isValidString(data.description, 0, 2000) &&
+      isValidString(data.notes, 0, 4000) &&
+      data.difficulty in ['EASY', 'MEDIUM', 'HARD', 'EPIC'] &&
+      data.priority in ['LOW', 'MEDIUM', 'HIGH', 'URGENT'] &&
+      isValidString(data.category, 1, 60) &&
+      isValidNullableInt(data.dueDateMillis) &&
+      isValidNullableInt(data.reminderMillis) &&
+      data.recurrence in ['NONE', 'DAILY', 'WEEKLY', 'MONTHLY'] &&
+      data.xpReward is int && data.xpReward >= 0 && data.xpReward <= 100000 &&
+      data.goldReward is int && data.goldReward >= 0 && data.goldReward <= 100000 &&
+      data.isCompleted is bool &&
+      isValidNullableInt(data.completedAtMillis) &&
+      isValidString(data.subtasksSerialized, 0, 10000) &&
+      isValidString(data.skillIdsCsv, 0, 500) &&
+      data.createdAtMillis is int && data.createdAtMillis >= 0;
+    }
+
+    function isValidSkill(data) {
+      return hasOnlyAllowedFields([
+        'id', 'name', 'description', 'iconKey', 'colorHex',
+        'level', 'currentXp', 'totalXp', 'isCoreAttribute', 'isCustom'
+      ]) &&
+      hasRequiredFields([
+        'id', 'name', 'description', 'iconKey', 'colorHex',
+        'level', 'currentXp', 'totalXp', 'isCoreAttribute', 'isCustom'
+      ]) &&
+      data.id is int && data.id >= 0 &&
+      isValidString(data.name, 1, 60) &&
+      isValidString(data.description, 0, 500) &&
+      isValidString(data.iconKey, 1, 40) &&
+      data.colorHex is int &&
+      data.level is int && data.level >= 1 &&
+      data.currentXp is int && data.currentXp >= 0 &&
+      data.totalXp is int && data.totalXp >= 0 &&
+      data.isCoreAttribute is bool &&
+      data.isCustom is bool;
+    }
+
+    function isValidHabit(data) {
+      return hasOnlyAllowedFields([
+        'id', 'title', 'description', 'frequency', 'customDaysCsv',
+        'xpReward', 'goldReward', 'skillIdsCsv', 'currentStreak',
+        'bestStreak', 'lastCompletedEpochDay', 'reminderHour',
+        'reminderMinute', 'createdAtMillis'
+      ]) &&
+      hasRequiredFields([
+        'id', 'title', 'description', 'frequency', 'customDaysCsv',
+        'xpReward', 'goldReward', 'skillIdsCsv', 'currentStreak',
+        'bestStreak', 'lastCompletedEpochDay', 'createdAtMillis'
+      ]) &&
+      data.id is int && data.id >= 0 &&
+      isValidString(data.title, 1, 200) &&
+      isValidString(data.description, 0, 1000) &&
+      data.frequency in ['DAILY', 'WEEKLY', 'CUSTOM'] &&
+      isValidString(data.customDaysCsv, 0, 40) &&
+      data.xpReward is int && data.xpReward >= 0 && data.xpReward <= 100000 &&
+      data.goldReward is int && data.goldReward >= 0 && data.goldReward <= 100000 &&
+      isValidString(data.skillIdsCsv, 0, 500) &&
+      data.currentStreak is int && data.currentStreak >= 0 &&
+      data.bestStreak is int && data.bestStreak >= 0 &&
+      data.lastCompletedEpochDay is int && data.lastCompletedEpochDay >= 0 &&
+      isValidNullableInt(data.reminderHour) &&
+      isValidNullableInt(data.reminderMinute) &&
+      data.createdAtMillis is int && data.createdAtMillis >= 0;
+    }
+
+    function isValidHabitCompletion(data) {
+      return hasOnlyAllowedFields([
+        'habitId', 'epochDay', 'xpEarned', 'goldEarned', 'completedAtMillis'
+      ]) &&
+      hasRequiredFields([
+        'habitId', 'epochDay', 'xpEarned', 'goldEarned', 'completedAtMillis'
+      ]) &&
+      data.habitId is int && data.habitId >= 0 &&
+      data.epochDay is int && data.epochDay >= 0 &&
+      data.xpEarned is int && data.xpEarned >= 0 &&
+      data.goldEarned is int && data.goldEarned >= 0 &&
+      data.completedAtMillis is int && data.completedAtMillis >= 0;
+    }
+
+    function isValidReward(data) {
+      return hasOnlyAllowedFields([
+        'id', 'title', 'description', 'goldCost', 'iconKey', 'createdAtMillis'
+      ]) &&
+      hasRequiredFields([
+        'id', 'title', 'description', 'goldCost', 'iconKey', 'createdAtMillis'
+      ]) &&
+      data.id is int && data.id >= 0 &&
+      isValidString(data.title, 1, 150) &&
+      isValidString(data.description, 0, 1000) &&
+      data.goldCost is int && data.goldCost >= 0 && data.goldCost <= 1000000 &&
+      isValidString(data.iconKey, 1, 40) &&
+      data.createdAtMillis is int && data.createdAtMillis >= 0;
+    }
+
+    function isValidRewardRedemption(data) {
+      return hasOnlyAllowedFields([
+        'id', 'rewardId', 'rewardTitle', 'goldSpent', 'redeemedAtMillis'
+      ]) &&
+      hasRequiredFields([
+        'id', 'rewardId', 'rewardTitle', 'goldSpent', 'redeemedAtMillis'
+      ]) &&
+      data.id is int && data.id >= 0 &&
+      data.rewardId is int && data.rewardId >= 0 &&
+      isValidString(data.rewardTitle, 1, 150) &&
+      data.goldSpent is int && data.goldSpent >= 0 &&
+      data.redeemedAtMillis is int && data.redeemedAtMillis >= 0;
+    }
+
+    function isValidAchievement(data) {
+      return hasOnlyAllowedFields([
+        'id', 'key', 'title', 'description', 'iconKey',
+        'xpReward', 'goldReward', 'targetProgress', 'currentProgress',
+        'isUnlocked', 'unlockedAtMillis'
+      ]) &&
+      hasRequiredFields([
+        'id', 'key', 'title', 'description', 'iconKey',
+        'xpReward', 'goldReward', 'targetProgress', 'currentProgress',
+        'isUnlocked'
+      ]) &&
+      data.id is int && data.id >= 0 &&
+      isValidString(data.key, 1, 60) &&
+      isValidString(data.title, 1, 120) &&
+      isValidString(data.description, 0, 500) &&
+      isValidString(data.iconKey, 1, 40) &&
+      data.xpReward is int && data.xpReward >= 0 &&
+      data.goldReward is int && data.goldReward >= 0 &&
+      data.targetProgress is int && data.targetProgress >= 1 &&
+      data.currentProgress is int && data.currentProgress >= 0 &&
+      data.isUnlocked is bool &&
+      isValidNullableInt(data.unlockedAtMillis);
+    }
+
+    function isValidTaskCompletion(data) {
+      return hasOnlyAllowedFields([
+        'id', 'taskId', 'taskTitle', 'xpEarned', 'goldEarned',
+        'skillIdsCsv', 'completedAtMillis', 'epochDay'
+      ]) &&
+      hasRequiredFields([
+        'id', 'taskId', 'taskTitle', 'xpEarned', 'goldEarned',
+        'skillIdsCsv', 'completedAtMillis', 'epochDay'
+      ]) &&
+      data.id is int && data.id >= 0 &&
+      data.taskId is int && data.taskId >= 0 &&
+      isValidString(data.taskTitle, 1, 200) &&
+      data.xpEarned is int && data.xpEarned >= 0 &&
+      data.goldEarned is int && data.goldEarned >= 0 &&
+      isValidString(data.skillIdsCsv, 0, 500) &&
+      data.completedAtMillis is int && data.completedAtMillis >= 0 &&
+      data.epochDay is int && data.epochDay >= 0;
+    }
+
+    function isValidDailyActivity(data) {
+      return hasOnlyAllowedFields([
+        'epochDay', 'xpEarned', 'goldEarned', 'tasksCompleted', 'habitsCompleted'
+      ]) &&
+      hasRequiredFields([
+        'epochDay', 'xpEarned', 'goldEarned', 'tasksCompleted', 'habitsCompleted'
+      ]) &&
+      data.epochDay is int && data.epochDay >= 0 &&
+      data.xpEarned is int && data.xpEarned >= 0 &&
+      data.goldEarned is int && data.goldEarned >= 0 &&
+      data.tasksCompleted is int && data.tasksCompleted >= 0 &&
+      data.habitsCompleted is int && data.habitsCompleted >= 0;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUserProfile(request.resource.data);
+      allow update: if isOwner(userId) &&
+        isValidUserProfile(request.resource.data) &&
+        request.resource.data.createdAtMillis == resource.data.createdAtMillis;
+      allow delete: if isOwner(userId);
+
+      match /tasks/{taskId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidTask(request.resource.data);
+        allow update: if isOwner(userId) &&
+          isValidTask(request.resource.data) &&
+          request.resource.data.createdAtMillis == resource.data.createdAtMillis;
+        allow delete: if isOwner(userId);
+      }
+
+      match /skills/{skillId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidSkill(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+
+      match /habits/{habitId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidHabit(request.resource.data);
+        allow update: if isOwner(userId) &&
+          isValidHabit(request.resource.data) &&
+          request.resource.data.createdAtMillis == resource.data.createdAtMillis;
+        allow delete: if isOwner(userId);
+      }
+
+      match /habit_completions/{docId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidHabitCompletion(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+
+      match /rewards/{rewardId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidReward(request.resource.data);
+        allow update: if isOwner(userId) &&
+          isValidReward(request.resource.data) &&
+          request.resource.data.createdAtMillis == resource.data.createdAtMillis;
+        allow delete: if isOwner(userId);
+      }
+
+      match /reward_redemptions/{redemptionId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidRewardRedemption(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+
+      match /achievements/{key} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidAchievement(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+
+      match /task_completions/{completionId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidTaskCompletion(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+
+      match /daily_activities/{epochDay} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidDailyActivity(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+    }
+  }
+}

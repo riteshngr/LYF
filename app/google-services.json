@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "702070007215",
+    "project_id": "lyfquest-c99c8",
+    "storage_bucket": "lyfquest-c99c8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:702070007215:android:29d999886228331bb67b5a",
+        "android_client_info": {
+          "package_name": "com.lifequest.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "702070007215-0aruk7sglbb6scp8l9hh9mi3n636qbp5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.lifequest.app",
+            "certificate_hash": "ddb22ab9e9ce5f8368a181749a8746e55bb9562e"
+          }
+        },
+        {
+          "client_id": "702070007215-cbifp95vifv7oknd2d29h5i250fgoe17.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAF5UXRcX7uqOIh_Q1asH7w5fLNPd0TUlc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "702070007215-cbifp95vifv7oknd2d29h5i250fgoe17.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

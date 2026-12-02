@@ -113,7 +113,7 @@ fun TasksScreen(
                     editingTask = null
                     showEditor = true
                 },
-                containerColor = LifeQuestColors.PurplePrimary,
+                containerColor = LifeQuestColors.BluePrimary,
                 contentColor = LifeQuestColors.TextPrimary,
                 shape = RoundedCornerShape(16.dp)
             ) {
@@ -146,7 +146,7 @@ fun TasksScreen(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(14.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = LifeQuestColors.PurplePrimary,
+                    focusedBorderColor = LifeQuestColors.BluePrimary,
                     unfocusedBorderColor = LifeQuestColors.CardBorder,
                     focusedContainerColor = LifeQuestColors.CardSurface,
                     unfocusedContainerColor = LifeQuestColors.CardSurface,
@@ -165,7 +165,7 @@ fun TasksScreen(
                         onClick = { viewModel.setFilter(filter) },
                         label = { Text(filter.label) },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = LifeQuestColors.PurplePrimary,
+                            selectedContainerColor = LifeQuestColors.BluePrimary,
                             selectedLabelColor = LifeQuestColors.TextPrimary,
                             containerColor = LifeQuestColors.CardSurface,
                             labelColor = LifeQuestColors.TextSecondary
@@ -270,7 +270,7 @@ private fun TaskItemCard(
     val isOverdue = !task.isCompleted && DateUtils.isOverdue(task.dueDateMillis)
 
     QuestCard(
-        borderColor = if (isOverdue) LifeQuestColors.DangerRed.copy(alpha = 0.6f) else LifeQuestColors.CardBorder,
+        borderColor = if (isOverdue) LifeQuestColors.DangerRed else LifeQuestColors.CardBorder,
         contentPadding = 14.dp
     ) {
         Row(
@@ -280,7 +280,7 @@ private fun TaskItemCard(
             Icon(
                 imageVector = if (task.isCompleted) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
                 contentDescription = "Toggle completion",
-                tint = if (task.isCompleted) LifeQuestColors.NeonGreen else LifeQuestColors.PurpleLight,
+                tint = if (task.isCompleted) LifeQuestColors.NeonGreen else LifeQuestColors.BlueLight,
                 modifier = Modifier
                     .padding(top = 2.dp)
                     .size(26.dp)
@@ -319,7 +319,7 @@ private fun TaskItemCard(
                             TaskDifficulty.EASY -> LifeQuestColors.NeonGreen
                             TaskDifficulty.MEDIUM -> LifeQuestColors.InfoCyan
                             TaskDifficulty.HARD -> LifeQuestColors.WarningAmber
-                            TaskDifficulty.EPIC -> LifeQuestColors.PurpleLight
+                            TaskDifficulty.EPIC -> LifeQuestColors.BlueLight
                         }
                     )
                     if (priority == TaskPriority.HIGH || priority == TaskPriority.CRITICAL) {
@@ -385,7 +385,7 @@ private fun TaskItemCard(
                     Icon(
                         imageVector = Icons.Rounded.DeleteOutline,
                         contentDescription = "Delete",
-                        tint = LifeQuestColors.DangerRed.copy(alpha = 0.8f),
+                        tint = LifeQuestColors.DangerRed,
                         modifier = Modifier.size(18.dp)
                     )
                 }
@@ -596,14 +596,14 @@ fun TaskEditorSheet(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Rounded.NotificationsActive, contentDescription = null, tint = LifeQuestColors.PurpleLight)
+                    Icon(Icons.Rounded.NotificationsActive, contentDescription = null, tint = LifeQuestColors.BlueLight)
                     Spacer(modifier = Modifier.width(8.dp))
                     Text("Enable Quest Reminder", color = LifeQuestColors.TextPrimary)
                 }
                 Switch(
                     checked = enableReminder,
                     onCheckedChange = { enableReminder = it },
-                    colors = SwitchDefaults.colors(checkedTrackColor = LifeQuestColors.PurplePrimary)
+                    colors = SwitchDefaults.colors(checkedTrackColor = LifeQuestColors.BluePrimary)
                 )
             }
 
@@ -650,7 +650,7 @@ fun TaskEditorSheet(
                     },
                     modifier = Modifier
                         .clip(RoundedCornerShape(12.dp))
-                        .background(LifeQuestColors.PurplePrimary)
+                        .background(LifeQuestColors.BluePrimary)
                 ) {
                     Icon(Icons.Rounded.Add, contentDescription = "Add Subtask", tint = Color.White)
                 }
@@ -716,7 +716,7 @@ fun TaskEditorSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = LifeQuestColors.PurplePrimary),
+                colors = ButtonDefaults.buttonColors(containerColor = LifeQuestColors.BluePrimary),
                 shape = RoundedCornerShape(14.dp)
             ) {
                 Text(

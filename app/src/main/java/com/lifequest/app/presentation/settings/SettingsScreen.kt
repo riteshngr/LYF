@@ -48,6 +48,8 @@ import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lifequest.app.core.theme.LifeQuestColors
+import com.lifequest.app.presentation.auth.AuthViewModel
+import com.lifequest.app.presentation.auth.GoogleAccountSyncCard
 import com.lifequest.app.presentation.components.AvatarBadge
 import com.lifequest.app.presentation.components.QuestCard
 import com.lifequest.app.presentation.components.SectionHeader
@@ -56,9 +58,11 @@ import com.lifequest.app.presentation.components.SectionHeader
 @Composable
 fun SettingsScreen(
     onBack: () -> Unit,
-    viewModel: SettingsViewModel = hiltViewModel()
+    viewModel: SettingsViewModel = hiltViewModel(),
+    authViewModel: AuthViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val authUiState by authViewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
     var username by remember(state.user.username) { mutableStateOf(state.user.username) }
@@ -102,6 +106,10 @@ fun SettingsScreen(
             contentPadding = PaddingValues(bottom = 40.dp)
         ) {
             item {
+                GoogleAccountSyncCard(state = authUiState, viewModel = authViewModel)
+            }
+
+            item {
                 QuestCard {
                     SectionHeader(title = "Hero Profile")
                     Spacer(modifier = Modifier.height(10.dp))
@@ -131,7 +139,7 @@ fun SettingsScreen(
                     Button(
                         onClick = { viewModel.updateProfile(username, avatarIndex) },
                         modifier = Modifier.fillMaxWidth(),
-                        colors = ButtonDefaults.buttonColors(containerColor = LifeQuestColors.PurplePrimary),
+                        colors = ButtonDefaults.buttonColors(containerColor = LifeQuestColors.BluePrimary),
                         shape = RoundedCornerShape(12.dp)
                     ) {
                         Text("Save Profile", color = LifeQuestColors.TextPrimary, fontWeight = FontWeight.Bold)
@@ -168,7 +176,7 @@ fun SettingsScreen(
                         Switch(
                             checked = state.prefs.dailyPlanningReminderEnabled,
                             onCheckedChange = viewModel::setDailyReminderEnabled,
-                            colors = SwitchDefaults.colors(checkedTrackColor = LifeQuestColors.PurplePrimary)
+                            colors = SwitchDefaults.colors(checkedTrackColor = LifeQuestColors.BluePrimary)
                         )
                     }
 
@@ -196,7 +204,7 @@ fun SettingsScreen(
                         Switch(
                             checked = state.prefs.taskRemindersEnabled,
                             onCheckedChange = viewModel::setTaskRemindersEnabled,
-                            colors = SwitchDefaults.colors(checkedTrackColor = LifeQuestColors.PurplePrimary)
+                            colors = SwitchDefaults.colors(checkedTrackColor = LifeQuestColors.BluePrimary)
                         )
                     }
                     Row(
@@ -208,7 +216,7 @@ fun SettingsScreen(
                         Switch(
                             checked = state.prefs.habitRemindersEnabled,
                             onCheckedChange = viewModel::setHabitRemindersEnabled,
-                            colors = SwitchDefaults.colors(checkedTrackColor = LifeQuestColors.PurplePrimary)
+                            colors = SwitchDefaults.colors(checkedTrackColor = LifeQuestColors.BluePrimary)
                         )
                     }
                 }
@@ -219,7 +227,7 @@ fun SettingsScreen(
                     SectionHeader(title = "About LifeQuest")
                     Spacer(modifier = Modifier.height(6.dp))
                     Text("LifeQuest v1.0.0", style = MaterialTheme.typography.titleSmall, color = LifeQuestColors.TextPrimary)
-                    Text("Level Up Your Real Life.", style = MaterialTheme.typography.bodySmall, color = LifeQuestColors.PurpleLight)
+                    Text("Level Up Your Real Life.", style = MaterialTheme.typography.bodySmall, color = LifeQuestColors.BlueLight)
                 }
             }
         }

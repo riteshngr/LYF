@@ -97,7 +97,7 @@ fun RewardsScreen(
             contentPadding = PaddingValues(bottom = 90.dp)
         ) {
             item {
-                QuestCard(borderColor = LifeQuestColors.GoldPrimary.copy(alpha = 0.4f)) {
+                QuestCard(borderColor = LifeQuestColors.GoldPrimary) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,

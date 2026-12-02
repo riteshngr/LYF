@@ -95,7 +95,7 @@ fun HabitsScreen(
         floatingActionButton = {
             FloatingActionButton(
                 onClick = { showEditor = true },
-                containerColor = LifeQuestColors.PurplePrimary,
+                containerColor = LifeQuestColors.BluePrimary,
                 contentColor = LifeQuestColors.TextPrimary,
                 shape = RoundedCornerShape(16.dp)
             ) {
@@ -153,7 +153,7 @@ fun HabitsScreen(
                             Icon(
                                 imageVector = if (item.isCompletedToday) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
                                 contentDescription = "Toggle Habit",
-                                tint = if (item.isCompletedToday) LifeQuestColors.NeonGreen else LifeQuestColors.PurpleLight,
+                                tint = if (item.isCompletedToday) LifeQuestColors.NeonGreen else LifeQuestColors.BlueLight,
                                 modifier = Modifier
                                     .size(28.dp)
                                     .clickable { viewModel.toggleHabitToday(habit.id) }
@@ -310,7 +310,7 @@ private fun HabitEditorSheet(
                             modifier = Modifier
                                 .size(36.dp)
                                 .clip(CircleShape)
-                                .background(if (active) LifeQuestColors.PurplePrimary else LifeQuestColors.CardSurface)
+                                .background(if (active) LifeQuestColors.BluePrimary else LifeQuestColors.CardSurface)
                                 .clickable {
                                     if (active) selectedDays.remove(dayNum) else selectedDays.add(dayNum)
                                 },
@@ -360,7 +360,7 @@ private fun HabitEditorSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = LifeQuestColors.PurplePrimary),
+                colors = ButtonDefaults.buttonColors(containerColor = LifeQuestColors.BluePrimary),
                 shape = RoundedCornerShape(14.dp)
             ) {
                 Text("Save Habit", color = LifeQuestColors.TextPrimary, fontWeight = FontWeight.Bold)

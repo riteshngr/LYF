@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LifeQuest — Complete Interview Preparation Guide</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --border: #cbd5e1;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.58;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+      font-size: 14px;
+    }
+    .print-banner {
+      background: var(--blue-soft);
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .print-btn {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    h1 {
+      font-size: 26px;
+      color: var(--blue);
+      margin: 0 0 6px;
+      border-bottom: 3px solid var(--blue);
+      padding-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 22px;
+      font-size: 14px;
+    }
+    h2 {
+      font-size: 19px;
+      color: var(--blue);
+      margin-top: 28px;
+      border-left: 4px solid var(--blue);
+      padding-left: 10px;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 15px;
+      color: #1e293b;
+      margin-top: 18px;
+      page-break-after: avoid;
+    }
+    p, li { margin: 6px 0; }
+    ul, ol { padding-left: 20px; }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12.5px;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.45;
+      page-break-inside: avoid;
+    }
+    pre code { background: none; padding: 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 13px;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .callout {
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    .qa {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      page-break-inside: avoid;
+    }
+    .qa strong { color: var(--blue); }
+    .page-break { page-break-before: always; }
+    @media print {
+      .print-banner { display: none; }
+      body { padding: 0; max-width: 100%; font-size: 12.5px; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="print-banner">
+    <div>
+      <strong>Tip:</strong> Click <strong>Save as PDF</strong> (or press <code>Ctrl + P</code> &rarr; <em>Save as PDF</em>) to export this guide as a clean PDF.
+    </div>
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <h1>LifeQuest &mdash; Complete Interview Guide</h1>
+  <p class="subtitle">
+    Zero-to-Hero explanation of your Android App: Architecture, Tech Stack, "Why This vs Alternatives", Database, Cloud Auth &amp; Sync, Basic Kotlin, and Top Interview Q&amp;A.
+  </p>
+
+  <h2>1. How to Introduce LifeQuest in an Interview (30-Second Pitch)</h2>
+  <div class="callout">
+    <strong>Say this confidently:</strong><br />
+    "LifeQuest is a native Android RPG productivity application built 100% in <strong>Kotlin</strong> and <strong>Jetpack Compose</strong> using <strong>MVVM</strong> architecture. Users turn their daily tasks, habits, and goals into RPG quests that earn <strong>XP</strong>, <strong>Gold</strong>, and <strong>Skill levels</strong>, maintain streaks, unlock achievements, and redeem custom rewards. It works completely <strong>offline-first</strong> using <strong>Room</strong> and <strong>DataStore</strong>, schedules local reminders via <strong>WorkManager</strong>, and supports <strong>Google Sign-In (Credential Manager + Firebase Auth)</strong> with <strong>Cloud Firestore</strong> backup and sync."
+  </div>
+
+  <h3>Key Numbers &amp; Facts About Your App</h3>
+  <ul>
+    <li><strong>Language &amp; UI:</strong> 100% Kotlin + Jetpack Compose + Material 3 (Solid Blue dark theme, no XML layouts, no glassmorphism).</li>
+    <li><strong>Architecture:</strong> MVVM + Repository Pattern + Hilt Dependency Injection.</li>
+    <li><strong>Screens (10 routes):</strong> 5 bottom-navigation tabs (<code>Hero</code>, <code>Tasks</code>, <code>Skills</code>, <code>Calendar</code>, <code>Statistics</code>) + 5 secondary screens (<code>Habits</code>, <code>Rewards</code>, <code>Achievements</code>, <code>Settings</code>, <code>Auth</code>).</li>
+    <li><strong>Database:</strong> Room SQLite with <strong>10 entities</strong> and <strong>7 DAOs</strong>, using atomic transactions (<code>db.withTransaction</code>).</li>
+    <li><strong>Progression:</strong> Configurable XP formula (<code>100 + n*50 + n^2*10</code>) and 9 rank tiers: <code>E &rarr; D &rarr; C &rarr; B &rarr; A &rarr; S &rarr; SS &rarr; SSS &rarr; GOD</code>.</li>
+    <li><strong>Auth &amp; Cloud Backend:</strong> Android Credential Manager (Google Sign-In) + Firebase Auth + Cloud Firestore + owner-only <code>firestore.rules</code>.</li>
+  </ul>
+
+  <h2>2. Architecture Used: MVVM + Repository Pattern</h2>
+  <p>
+    <strong>What is MVVM?</strong><br />
+    MVVM stands for <strong>Model &ndash; View &ndash; ViewModel</strong>. It separates your UI from business logic and data storage so the code is easy to test, maintain, and survive screen rotations.
+  </p>
+  <ul>
+    <li><strong>View (Presentation / UI &mdash; Jetpack Compose):</strong> Files like <code>HeroScreen.kt</code>, <code>TasksScreen.kt</code>, <code>SkillsScreen.kt</code>. The View <em>only</em> displays data and sends user button clicks to the ViewModel. It never talks directly to the database.</li>
+    <li><strong>ViewModel:</strong> Files like <code>HeroViewModel.kt</code>, <code>TasksViewModel.kt</code>. Holds UI state in a <code>StateFlow</code> (e.g., <code>HeroUiState</code>), survives configuration changes (like screen rotation), and calls the Repository inside <code>viewModelScope</code>.</li>
+    <li><strong>Model (Data + Domain Layers):</strong>
+      <ul>
+        <li><strong>Domain (<code>domain/</code>):</strong> Pure business rules like <code>RpgProgressionEngine.kt</code> (XP math, level-up carryover, rank calculation, undo math).</li>
+        <li><strong>Repository (<code>LifeQuestRepository.kt</code>):</strong> Single entry point for all data. Coordinates Room DAOs, RPG progression rules, achievement checks, and triggers background Cloud Firestore sync.</li>
+        <li><strong>Local Data (Room + DataStore):</strong> Persistent on-device SQLite database (<code>LifeQuestDatabase</code>) and key-value settings (<code>UserPreferencesRepository</code>).</li>
+        <li><strong>Remote Data (<code>data/remote/</code>):</strong> <code>GoogleAuthManager.kt</code> (Google Sign-In + Firebase Auth) and <code>FirestoreSyncManager.kt</code> (cloud backup &amp; restore).</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Unidirectional Data Flow (How Data Moves)</h3>
+  <pre><code>User taps "Complete Quest" on HeroScreen (View)
+   &darr;
+HeroViewModel.completeTask(taskId)
+   &darr;
+LifeQuestRepository.completeTask(taskId) inside db.withTransaction { ... }
+   &bull; Marks task completed (+ creates next occurrence if recurring)
+   &bull; Calls RpgProgressionEngine to add XP, carryover Level-up, and Rank
+   &bull; Adds Gold, updates Streak, levels up linked Skills, checks Achievements
+   &bull; Enqueues CloudSyncWorker (if signed in with Google)
+   &darr;
+Room emits updated Flow&lt;UserEntity&gt;, Flow&lt;List&lt;TaskEntity&gt;&gt;, Flow&lt;List&lt;SkillEntity&gt;&gt;
+   &darr;
+HeroViewModel combines Flows into StateFlow&lt;HeroUiState&gt;
+   &darr;
+HeroScreen collects via collectAsStateWithLifecycle() and recomposes automatically!</code></pre>
+
+  <h3>Package Structure (<code>com.lifequest.app</code>)</h3>
+  <table>
+    <thead>
+      <tr><th>Package</th><th>Purpose</th><th>Key Files</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>core/theme &amp; utils</code></td><td>Colors, typography, date &amp; subtask helpers</td><td><code>Color.kt</code>, <code>Theme.kt</code>, <code>DateUtils.kt</code>, <code>SubtaskSerializer.kt</code></td></tr>
+      <tr><td><code>data/entities &amp; dao</code></td><td>Room tables &amp; SQL queries</td><td><code>TaskEntity</code>, <code>UserEntity</code>, <code>SkillEntity</code>, 7 DAOs</td></tr>
+      <tr><td><code>data/database</code></td><td>Room DB definition &amp; initial seed data</td><td><code>LifeQuestDatabase.kt</code>, <code>DatabaseSeeder.kt</code></td></tr>
+      <tr><td><code>data/remote</code></td><td>Google Sign-In &amp; Firestore sync</td><td><code>GoogleAuthManager.kt</code>, <code>FirestoreSyncManager.kt</code></td></tr>
+      <tr><td><code>data/repositories</code></td><td>Single source of truth + preferences</td><td><code>LifeQuestRepository.kt</code>, <code>UserPreferencesRepository.kt</code></td></tr>
+      <tr><td><code>domain/</code></td><td>Enums &amp; pure RPG math engine</td><td><code>Enums.kt</code>, <code>RpgProgressionEngine.kt</code></td></tr>
+      <tr><td><code>di/</code></td><td>Hilt dependency injection bindings</td><td><code>AppModule.kt</code></td></tr>
+      <tr><td><code>navigation/</code></td><td>Navigation Compose routes &amp; bottom bar</td><td><code>LifeQuestNavHost.kt</code></td></tr>
+      <tr><td><code>notifications/</code></td><td>Background reminders &amp; cloud sync workers</td><td><code>ReminderWorker.kt</code>, <code>ReminderScheduler.kt</code>, <code>CloudSyncWorker.kt</code></td></tr>
+      <tr><td><code>presentation/</code></td><td>All screens, ViewModels, reusable UI</td><td><code>HeroScreen</code>, <code>TasksScreen</code>, <code>AuthScreen</code>, <code>RpgComponents.kt</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <h2>3. Tech Stack &amp; "Why This, Why Not Alternatives?"</h2>
+  <p>Interviewers love asking <em>"Why did you choose X instead of Y?"</em> Here are crisp answers for every technology in LifeQuest:</p>
+
+  <table>
+    <thead>
+      <tr><th>What We Used</th><th>What It Is</th><th>Alternative(s)</th><th>Why We Chose Ours (Interview Answer)</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>MVVM</strong></td>
+        <td>Separation of UI, ViewModel state, and Data layers</td>
+        <td>MVC, MVP, MVI</td>
+        <td>MVC mixes logic into Activities; MVP requires manual View interfaces and leaks callbacks. MVVM is officially recommended by Google, works naturally with <code>StateFlow</code> + Compose, and survives screen rotation automatically.</td>
+      </tr>
+      <tr>
+        <td><strong>Kotlin</strong></td>
+        <td>Modern statically-typed JVM language</td>
+        <td>Java</td>
+        <td>Null safety (prevents NullPointerExceptions), coroutines for async work, data classes, sealed interfaces, extension functions, and first-class support for Jetpack Compose.</td>
+      </tr>
+      <tr>
+        <td><strong>Jetpack Compose</strong></td>
+        <td>Declarative UI toolkit in Kotlin</td>
+        <td>XML Views, Flutter, React Native</td>
+        <td>Less boilerplate than XML (no <code>findViewById</code> or RecyclerView adapters), state-driven UI updates, smooth built-in animations, and native Android performance compared to cross-platform bridges.</td>
+      </tr>
+      <tr>
+        <td><strong>Room Database</strong></td>
+        <td>Abstraction layer over SQLite</td>
+        <td>Raw SQLite, SharedPreferences, Realm</td>
+        <td>Compile-time SQL query verification, reactive <code>Flow</code> support, clean Kotlin coroutines integration, and <code>withTransaction</code> for atomic RPG updates.</td>
+      </tr>
+      <tr>
+        <td><strong>DataStore Preferences</strong></td>
+        <td>Async key-value storage built on Coroutines</td>
+        <td>SharedPreferences</td>
+        <td><code>SharedPreferences</code> can block the main thread and throw runtime parsing errors; DataStore is asynchronous, Flow-based, and safe from UI ANRs.</td>
+      </tr>
+      <tr>
+        <td><strong>Hilt</strong></td>
+        <td>Compile-time Dependency Injection</td>
+        <td>Koin, Manual DI</td>
+        <td>Backed by Google, generates DI code at compile time (catches missing dependencies before runtime), integrates directly with <code>@HiltViewModel</code> and <code>@HiltWorker</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Coroutines &amp; StateFlow</strong></td>
+        <td>Structured concurrency &amp; reactive state holder</td>
+        <td>RxJava, LiveData, AsyncTask</td>
+        <td>Simpler than RxJava, lifecycle-aware via <code>collectAsStateWithLifecycle()</code>, works seamlessly across Room, WorkManager, and ViewModels (unlike <code>LiveData</code> which is tied to the main thread).</td>
+      </tr>
+      <tr>
+        <td><strong>WorkManager</strong></td>
+        <td>Guaranteed background task scheduler</td>
+        <td>AlarmManager, Background Services</td>
+        <td>Survives app kills and device reboots, respects battery optimizations (Doze mode), and supports network constraints (<code>NetworkType.CONNECTED</code>) for <code>CloudSyncWorker</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Credential Manager + Firebase Auth</strong></td>
+        <td>Modern Google Sign-In &amp; identity verification</td>
+        <td>Legacy <code>GoogleSignInClient</code>, Custom JWT server</td>
+        <td>Legacy <code>GoogleSignInClient</code> is deprecated; Credential Manager is Google's current standard API. Pairing with Firebase Auth + Firestore gives secure user auth and real-time cloud sync without maintaining custom servers.</td>
+      </tr>
+      <tr>
+        <td><strong>Vico Charts</strong></td>
+        <td>Compose-native charting library</td>
+        <td>MPAndroidChart</td>
+        <td>MPAndroidChart is View-based (requires <code>AndroidView</code> wrapper); Vico is built natively for Jetpack Compose and Material 3.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Deep Dive Into Key Features (Explain Like a Pro)</h2>
+
+  <h3>A. Why Offline-First + Firestore Sync?</h3>
+  <p>
+    Users open productivity apps in subways, gyms, or low-network areas. Instead of waiting for network calls on every button tap, <strong>Room is our Single Source of Truth</strong>:
+  </p>
+  <ol>
+    <li>Every action (completing a quest, toggling a habit, redeeming gold) writes to Room immediately so the UI updates in milliseconds.</li>
+    <li>If the user is signed in with Google, <code>LifeQuestRepository</code> schedules <code>CloudSyncWorker</code> with <code>NetworkType.CONNECTED</code>.</li>
+    <li>When online, <code>FirestoreSyncManager</code> pushes batched changes to <code>users/{uid}/...</code> in Cloud Firestore.</li>
+    <li>When signing in on a new phone, <code>syncAfterSignIn()</code> compares cloud XP vs local XP and restores the user's cloud hero automatically.</li>
+  </ol>
+
+  <h3>B. Atomic Transactions &amp; Undo Logic</h3>
+  <p>
+    When a user completes a quest, 6 things happen together: mark task done, create next recurring task (if recurring), log <code>TaskCompletionEntity</code>, update <code>DailyActivityEntity</code>, add Hero XP/Gold/Streak, level up Skills, and check Achievements.
+  </p>
+  <p>
+    All of this runs inside <code>db.withTransaction { ... }</code>. If anything fails midway, Room rolls back everything so the user never gets duplicate XP or corrupted Gold. When the user taps <strong>Undo</strong>, <code>undoTaskCompletion</code> looks up the saved <code>TaskCompletionEntity</code> and accurately reverses Hero XP (even de-leveling if needed), Gold, Skill XP, and Daily stats!
+  </p>
+
+  <h3>C. RPG Formulas &amp; Rank System</h3>
+  <ul>
+    <li><strong>Hero XP Required for Level <em>L</em>:</strong> <code>100 + (L - 1) * 50 + (L - 1)^2 * 10</code>
+      <br /><small>Example: Level 1 &rarr; 2 needs 100 XP; Level 2 &rarr; 3 needs 160 XP; Level 3 &rarr; 4 needs 240 XP. Extra XP carries over!</small>
+    </li>
+    <li><strong>Skill XP Required for Level <em>L</em>:</strong> <code>60 + (L - 1) * 40</code></li>
+    <li><strong>Ranks:</strong> <code>E</code> (Lv 1&ndash;2), <code>D</code> (3&ndash;5), <code>C</code> (6&ndash;9), <code>B</code> (10&ndash;14), <code>A</code> (15&ndash;20), <code>S</code> (21&ndash;27), <code>SS</code> (28&ndash;35), <code>SSS</code> (36&ndash;44), <code>GOD</code> (45+).</li>
+  </ul>
+
+  <h3>D. Security Rules (<code>firestore.rules</code>)</h3>
+  <p>
+    Even though users talk to Firestore from the Android app, security is enforced on the server via <code>firestore.rules</code>:
+    default deny everything, allow access only if <code>request.auth != null &amp;&amp; request.auth.uid == userId</code>, enforce exact allowed fields (preventing schema pollution), validate types/string sizes (preventing oversized payload abuse), and protect immutable fields like <code>createdAtMillis</code>.
+  </p>
+
+  <div class="page-break"></div>
+
+  <h2>5. Basic Kotlin Cheat Sheet (Everything Used in LifeQuest)</h2>
+  <p>If an interviewer tests your basic Kotlin knowledge, here are the exact concepts from your codebase:</p>
+
+  <table>
+    <thead>
+      <tr><th>Concept</th><th>Simple Meaning</th><th>Example in LifeQuest</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>val</code> vs <code>var</code></td>
+        <td><code>val</code> = read-only (cannot reassign), <code>var</code> = mutable (can reassign). Prefer <code>val</code>.</td>
+        <td><code>val today = DateUtils.today()</code> vs <code>var xp = currentXp + deltaXp</code></td>
+      </tr>
+      <tr>
+        <td>Null Safety (<code>?</code>, <code>?.</code>, <code>?:</code>)</td>
+        <td>Kotlin separates nullable (<code>String?</code>) and non-null (<code>String</code>) types at compile time to prevent crashes.</td>
+        <td><code>user?.username ?: "Adventurer"</code> (Elvis operator <code>?:</code> gives default if null)</td>
+      </tr>
+      <tr>
+        <td><code>data class</code></td>
+        <td>Class that holds data; compiler auto-generates <code>equals()</code>, <code>hashCode()</code>, <code>toString()</code>, and <code>copy()</code>.</td>
+        <td><code>TaskEntity</code>, <code>HeroUiState</code>, <code>LevelProgressResult</code></td>
+      </tr>
+      <tr>
+        <td><code>copy()</code> (Immutability)</td>
+        <td>Creates a new object with one or two fields changed instead of mutating state directly.</td>
+        <td><code>task.copy(isCompleted = true)</code></td>
+      </tr>
+      <tr>
+        <td><code>sealed interface</code> / <code>sealed class</code></td>
+        <td>Restricted hierarchy where all possible subtypes are known at compile time (exhaustive <code>when</code>).</td>
+        <td><code>AuthState</code> (<code>NotConfigured</code>, <code>SignedOut</code>, <code>SignedIn</code>), <code>RpgEvent</code>, <code>Screen</code></td>
+      </tr>
+      <tr>
+        <td><code>enum class</code></td>
+        <td>Fixed set of constant choices with optional properties.</td>
+        <td><code>TaskDifficulty</code> (EASY, MEDIUM, HARD, EPIC), <code>TaskPriority</code></td>
+      </tr>
+      <tr>
+        <td><code>object</code></td>
+        <td>Creates a Singleton (only 1 instance in the entire app).</td>
+        <td><code>RpgProgressionEngine</code>, <code>LifeQuestColors</code>, <code>DateUtils</code></td>
+      </tr>
+      <tr>
+        <td><code>suspend</code> &amp; Coroutines</td>
+        <td>Functions that can pause without blocking the UI thread, used for DB and network calls.</td>
+        <td><code>suspend fun completeTask(taskId: Long)</code> inside <code>viewModelScope.launch { ... }</code></td>
+      </tr>
+      <tr>
+        <td><code>Flow</code> vs <code>StateFlow</code> vs <code>SharedFlow</code></td>
+        <td><code>Flow</code> = cold stream from Room; <code>StateFlow</code> = hot state holder (always has a current value); <code>SharedFlow</code> = one-time events.</td>
+        <td><code>TaskDao</code> returns <code>Flow</code>; ViewModels expose <code>StateFlow</code>; <code>Repository.events</code> is <code>SharedFlow</code> (for Level-up popups &amp; Snackbars).</td>
+      </tr>
+      <tr>
+        <td>Higher-Order Functions &amp; Lambdas</td>
+        <td>Passing functions/actions as parameters.</td>
+        <td><code>onClick: () -&gt; Unit</code> in <code>QuestCard</code>, <code>tasks.filter { !it.isCompleted }</code></td>
+      </tr>
+      <tr>
+        <td><code>@Composable</code> &amp; Recomposition</td>
+        <td>Compose functions describe UI from state. When state changes, Compose smartly redraws only affected parts.</td>
+        <td><code>HeroScreen</code> collects <code>uiState</code> and updates XP bar automatically.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>6. Top 15 Interview Questions &amp; Ready-to-Speak Answers</h2>
+
+  <div class="qa">
+    <strong>Q1: What is the difference between <code>StateFlow</code> and <code>SharedFlow</code>, and where did you use both?</strong><br />
+    <em>Answer:</em> <code>StateFlow</code> always holds a latest value (like <code>HeroUiState</code>) and replays it to new collectors, making it ideal for screen UI state. <code>SharedFlow</code> has no initial value and emits one-time events (like <code>RpgEvent.LevelUp</code> or snackbar messages in <code>LifeQuestRepository</code>) so an event isn't re-shown on screen rotation.
+  </div>
+
+  <div class="qa">
+    <strong>Q2: Why did you use <code>collectAsStateWithLifecycle()</code> instead of <code>collectAsState()</code>?</strong><br />
+    <em>Answer:</em> <code>collectAsStateWithLifecycle()</code> stops collecting from the Flow when the app goes to the background (<code>Lifecycle.State.STARTED</code>), saving battery and preventing unnecessary background UI work.
+  </div>
+
+  <div class="qa">
+    <strong>Q3: How does your app prevent duplicate XP when a user taps a task twice quickly or undoes it?</strong><br />
+    <em>Answer:</em> <code>completeTask()</code> runs inside Room's <code>db.withTransaction</code> and checks <code>if (task.isCompleted) return@withTransaction</code> first. For undo, we store the exact XP/Gold awarded in <code>TaskCompletionEntity</code> so <code>undoTaskCompletion()</code> reverses the exact delta safely, even if the task's reward was edited later.
+  </div>
+
+  <div class="qa">
+    <strong>Q4: Why did you use Hilt for Dependency Injection?</strong><br />
+    <em>Answer:</em> Hilt creates and injects singletons like <code>LifeQuestDatabase</code>, <code>LifeQuestRepository</code>, and <code>GoogleAuthManager</code> automatically, avoids passing dependencies manually through constructors across screens, and integrates directly with <code>@HiltViewModel</code> and WorkManager (<code>@HiltWorker</code>).
+  </div>
+
+  <div class="qa">
+    <strong>Q5: How do you handle Google Sign-In in modern Android?</strong><br />
+    <em>Answer:</em> Instead of the deprecated <code>GoogleSignInClient</code>, we use Android's <code>CredentialManager</code> with <code>GetGoogleIdOption</code> (trying previously authorized accounts first for one-tap sign-in, then falling back to all Google accounts / <code>GetSignInWithGoogleOption</code>), extract the Google ID token, and authenticate with Firebase Auth via <code>GoogleAuthProvider.getCredential()</code>.
+  </div>
+
+  <div class="qa">
+    <strong>Q6: How does offline sync work when there is no internet?</strong><br />
+    <em>Answer:</em> All writes save to Room first so the app works 100% offline. <code>LifeQuestRepository</code> enqueues <code>CloudSyncWorker</code> with <code>NetworkType.CONNECTED</code> constraint, so WorkManager waits until internet is available and then syncs Room data to Cloud Firestore.
+  </div>
+
+  <div class="qa">
+    <strong>Q7: Why did you choose a solid dark Blue theme without glassmorphism?</strong><br />
+    <em>Answer:</em> Solid opaque surfaces (<code>#070D18</code> background, <code>#111D33</code> cards, <code>#2563EB</code> blue primary) give sharper text contrast, better accessibility, cleaner visual hierarchy, and avoid alpha-blending GPU overdraw from translucent blur layers.
+  </div>
+
+  <div class="qa">
+    <strong>Q8: What happens when the user rotates the phone while filling or viewing a screen?</strong><br />
+    <em>Answer:</em> ViewModels survive configuration changes (rotation), so <code>StateFlow</code> keeps the loaded state without re-querying the database.
+  </div>
+
+  <div class="qa">
+    <strong>Q9: How are recurring tasks implemented?</strong><br />
+    <em>Answer:</em> When a task with <code>DAILY</code>, <code>WEEKLY</code>, or <code>MONTHLY</code> recurrence is completed, <code>LifeQuestRepository.completeTask()</code> marks the current instance completed and inserts a fresh pending task with the next due date inside the same database transaction.
+  </div>
+
+  <div class="qa">
+    <strong>Q10: How do Android 13+ notifications work in this app?</strong><br />
+    <em>Answer:</em> Android 13 (API 33) introduced runtime <code>POST_NOTIFICATIONS</code> permission. <code>SettingsScreen</code> requests it using <code>ActivityResultContracts.RequestPermission()</code>, and <code>ReminderWorker</code> checks permission status before posting notifications through a high-importance <code>NotificationChannel</code>.
+  </div>
+
+  <div class="qa">
+    <strong>Q11: What is the difference between <code>remember</code> and <code>rememberSaveable</code> in Compose?</strong><br />
+    <em>Answer:</em> <code>remember</code> keeps state across recompositions but resets on configuration changes (rotation). <code>rememberSaveable</code> also survives rotation and process death by storing values in a <code>Bundle</code>.
+  </div>
+
+  <div class="qa">
+    <strong>Q12: How do you test your business logic?</strong><br />
+    <em>Answer:</em> Pure Kotlin domain classes like <code>RpgProgressionEngine</code> and <code>SubtaskSerializer</code> have zero Android framework dependencies, so we unit-test them directly on the JVM with JUnit (<code>RpgProgressionEngineTest.kt</code> and <code>SubtaskSerializerTest.kt</code>) in milliseconds.
+  </div>
+
+  <div class="qa">
+    <strong>Q13: Why is <code>HiltWorkerFactory</code> configured in <code>LifeQuestApp</code>?</strong><br />
+    <em>Answer:</em> By default, WorkManager uses reflection with an empty constructor. Because <code>CloudSyncWorker</code> needs Hilt-injected dependencies (<code>GoogleAuthManager</code>, <code>FirestoreSyncManager</code>), we disable the default initializer in <code>AndroidManifest.xml</code> and provide <code>HiltWorkerFactory</code> via <code>Configuration.Provider</code> in <code>LifeQuestApp</code>.
+  </div>
+
+  <div class="qa">
+    <strong>Q14: What is the difference between <code>launch</code> and <code>async</code> in Kotlin Coroutines?</strong><br />
+    <em>Answer:</em> <code>launch</code> starts a fire-and-forget coroutine and returns a <code>Job</code> (used when we don't need a return value, like saving to DB). <code>async</code> returns a <code>Deferred&lt;T&gt;</code> and is used when we want to compute a result concurrently and retrieve it with <code>.await()</code>.
+  </div>
+
+  <div class="qa">
+    <strong>Q15: What would you improve next if given more time?</strong><br />
+    <em>Answer:</em> Add per-habit reminder scheduling, edit modals for Habits and Rewards, Firestore conflict resolution at per-document timestamp granularity (instead of batch snapshot sync), and Compose UI instrumented tests.
+  </div>
+
+</body>
+</html>

@@ -70,11 +70,14 @@ object RpgProgressionEngine {
     }
 
     fun rankForLevel(level: Int): String = when {
-        level < 3 -> "Novice Squire"
-        level < 6 -> "Quest Seeker"
-        level < 10 -> "Shadow Ranger"
-        level < 15 -> "Arcane Knight"
-        level < 20 -> "Grand Champion"
-        else -> "Mythic Legend"
+        level < 3 -> "E"
+        level < 6 -> "D"
+        level < 10 -> "C"
+        level < 15 -> "B"
+        level < 21 -> "A"
+        level < 28 -> "S"
+        level < 36 -> "SS"
+        level < 45 -> "SSS"
+        else -> "GOD"
     }
 }

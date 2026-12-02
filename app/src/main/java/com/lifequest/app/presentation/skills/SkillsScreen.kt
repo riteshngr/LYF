@@ -68,7 +68,7 @@ fun SkillsScreen(
         floatingActionButton = {
             FloatingActionButton(
                 onClick = { showCreateDialog = true },
-                containerColor = LifeQuestColors.PurplePrimary,
+                containerColor = LifeQuestColors.BluePrimary,
                 contentColor = LifeQuestColors.TextPrimary,
                 shape = RoundedCornerShape(16.dp)
             ) {
@@ -116,8 +116,8 @@ fun SkillsScreen(
                                     modifier = Modifier
                                         .size(38.dp)
                                         .clip(CircleShape)
-                                        .background(accent.copy(alpha = 0.18f))
-                                        .border(1.dp, accent.copy(alpha = 0.5f), CircleShape),
+                                        .background(LifeQuestColors.CardSurfaceAlt)
+                                        .border(1.dp, accent, CircleShape),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Icon(
@@ -186,7 +186,7 @@ fun SkillsScreen(
                             progress = progress,
                             height = 8.dp,
                             startColor = accent,
-                            endColor = accent.copy(alpha = 0.7f)
+                            endColor = accent
                         )
 
                         if (item.recentCompletions.isNotEmpty()) {
@@ -239,7 +239,7 @@ private fun CreateSkillDialog(
     var name by remember { mutableStateOf("") }
     var description by remember { mutableStateOf("") }
     var nameError by remember { mutableStateOf(false) }
-    val palette = listOf(0xFF8B5CF6L, 0xFFA3E635L, 0xFFFBBF24L, 0xFF38BDF8L, 0xFFF472B6L, 0xFFEF4444L)
+    val palette = listOf(0xFF2563EBL, 0xFF38BDF8L, 0xFF34D399L, 0xFFFBBF24L, 0xFF0EA5E9L, 0xFFEF4444L)
     var selectedColor by remember { mutableLongStateOf(palette.first()) }
 
     AlertDialog(
@@ -294,7 +294,7 @@ private fun CreateSkillDialog(
                         onCreate(name, description, selectedColor)
                     }
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = LifeQuestColors.PurplePrimary)
+                colors = ButtonDefaults.buttonColors(containerColor = LifeQuestColors.BluePrimary)
             ) {
                 Text("Create", color = LifeQuestColors.TextPrimary)
             }

@@ -67,7 +67,7 @@ class DatabaseSeeder @Inject constructor(
                     name = "Discipline",
                     description = "Consistency, willpower, and conquering procrastination.",
                     iconKey = "shield",
-                    colorHex = 0xFF8B5CF6,
+                    colorHex = 0xFF2563EB,
                     isCoreAttribute = true
                 ),
                 SkillEntity(
@@ -102,7 +102,7 @@ class DatabaseSeeder @Inject constructor(
                     name = "Learning",
                     description = "Reading, courses, languages, and skill acquisition.",
                     iconKey = "book",
-                    colorHex = 0xFFA78BFA,
+                    colorHex = 0xFF0EA5E9,
                     isCoreAttribute = false
                 )
             )

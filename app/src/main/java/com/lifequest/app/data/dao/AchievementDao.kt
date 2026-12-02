@@ -19,6 +19,9 @@ interface AchievementDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertAll(achievements: List<AchievementEntity>)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(achievements: List<AchievementEntity>)
+
     @Update
     suspend fun update(achievement: AchievementEntity)
 }

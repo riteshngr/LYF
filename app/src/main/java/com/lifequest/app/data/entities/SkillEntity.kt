@@ -9,7 +9,7 @@ data class SkillEntity(
     val name: String,
     val description: String,
     val iconKey: String = "star",
-    val colorHex: Long = 0xFF8B5CF6,
+    val colorHex: Long = 0xFF2563EB,
     val level: Int = 1,
     val currentXp: Int = 0,
     val totalXp: Long = 0L,

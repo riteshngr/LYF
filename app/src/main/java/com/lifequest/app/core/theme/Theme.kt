@@ -5,14 +5,14 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 
 private val DarkColorScheme = darkColorScheme(
-    primary = LifeQuestColors.PurplePrimary,
+    primary = LifeQuestColors.BluePrimary,
     onPrimary = LifeQuestColors.TextPrimary,
-    primaryContainer = LifeQuestColors.PurpleDark,
-    onPrimaryContainer = LifeQuestColors.PurpleLight,
-    secondary = LifeQuestColors.NeonGreen,
+    primaryContainer = LifeQuestColors.BlueSurface,
+    onPrimaryContainer = LifeQuestColors.BlueLight,
+    secondary = LifeQuestColors.InfoCyan,
     onSecondary = LifeQuestColors.BgCharcoal,
-    secondaryContainer = LifeQuestColors.NeonGreenGlow,
-    onSecondaryContainer = LifeQuestColors.NeonGreenLight,
+    secondaryContainer = LifeQuestColors.CardSurfaceAlt,
+    onSecondaryContainer = LifeQuestColors.InfoCyan,
     tertiary = LifeQuestColors.GoldPrimary,
     onTertiary = LifeQuestColors.BgCharcoal,
     background = LifeQuestColors.BgCharcoal,

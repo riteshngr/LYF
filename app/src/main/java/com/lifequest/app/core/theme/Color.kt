@@ -3,32 +3,36 @@
 import androidx.compose.ui.graphics.Color
 
 object LifeQuestColors {
-    val BgCharcoal = Color(0xFF0B0B12)
-    val BgElevated = Color(0xFF12121C)
-    val CardSurface = Color(0xFF171723)
-    val CardSurfaceAlt = Color(0xFF1E1E2E)
-    val CardBorder = Color(0xFF28283D)
+    // Solid opaque midnight-navy palette (no glassmorphism)
+    val BgCharcoal = Color(0xFF08111E)
+    val BgElevated = Color(0xFF0E192B)
+    val CardSurface = Color(0xFF111E33)
+    val CardSurfaceAlt = Color(0xFF192A44)
+    val CardBorder = Color(0xFF1F3352)
 
-    val PurplePrimary = Color(0xFF8B5CF6)
-    val PurpleLight = Color(0xFFA78BFA)
-    val PurpleDark = Color(0xFF6D28D9)
-    val PurpleGlow = Color(0x338B5CF6)
+    // Solid Blue theme accents
+    val BluePrimary = Color(0xFF2F80ED)
+    val BlueLight = Color(0xFF60A5FA)
+    val BlueDark = Color(0xFF1D4ED8)
+    val BlueSurface = Color(0xFF13294B)
 
-    val NeonGreen = Color(0xFFA3E635)
-    val NeonGreenLight = Color(0xFFBEF264)
-    val NeonGreenGlow = Color(0x33A3E635)
+    val NeonGreen = Color(0xFF34D399)
+    val NeonGreenLight = Color(0xFF6EE7B7)
+    val GreenSurface = Color(0xFF102A24)
 
-    val GoldPrimary = Color(0xFFFBBF24)
+    val GoldPrimary = Color(0xFFF5B731)
     val GoldLight = Color(0xFFFDE68A)
-    val GoldGlow = Color(0x33FBBF24)
+    val GoldSurface = Color(0xFF2B2311)
 
-    val TextPrimary = Color(0xFFFFFFFF)
-    val TextSecondary = Color(0xFFA1A1B5)
-    val TextMuted = Color(0xFF6B6B80)
+    val TextPrimary = Color(0xFFF8FAFC)
+    val TextSecondary = Color(0xFF94A3B8)
+    val TextMuted = Color(0xFF64748B)
 
     val DangerRed = Color(0xFFEF4444)
+    val RedSurface = Color(0xFF2D151B)
     val WarningAmber = Color(0xFFF59E0B)
     val InfoCyan = Color(0xFF38BDF8)
     val SuccessGreen = Color(0xFF22C55E)
-    val FlameOrange = Color(0xFFFF6B35)
+    val FlameOrange = Color(0xFFFF8A2B)
+    val OrangeSurface = Color(0xFF2B1C12)
 }

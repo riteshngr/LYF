@@ -1,5 +1,6 @@
 ﻿package com.lifequest.app.data.repositories
 
+import android.content.Context
 import androidx.room.withTransaction
 import com.lifequest.app.core.utils.DateUtils
 import com.lifequest.app.core.utils.SubtaskSerializer
@@ -22,14 +23,15 @@ import com.lifequest.app.data.entities.SkillEntity
 import com.lifequest.app.data.entities.TaskCompletionEntity
 import com.lifequest.app.data.entities.TaskEntity
 import com.lifequest.app.data.entities.UserEntity
+import com.lifequest.app.data.remote.GoogleAuthManager
 import com.lifequest.app.domain.models.RecurrenceType
 import com.lifequest.app.domain.usecases.RpgProgressionEngine
+import com.lifequest.app.notifications.CloudSyncWorker
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
-import java.time.Instant
-import java.time.ZoneId
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.math.max
@@ -42,6 +44,8 @@ sealed interface RpgEvent {
 
 @Singleton
 class LifeQuestRepository @Inject constructor(
+    @ApplicationContext private val appContext: Context,
+    private val authManager: GoogleAuthManager,
     private val db: LifeQuestDatabase,
     private val seeder: DatabaseSeeder,
     private val userDao: UserDao,
@@ -70,23 +74,33 @@ class LifeQuestRepository @Inject constructor(
         seeder.seedIfNeeded()
     }
 
+    private fun scheduleCloudSync() {
+        if (authManager.currentUid() != null) {
+            CloudSyncWorker.enqueue(appContext)
+        }
+    }
+
     suspend fun updateProfile(username: String, avatarIndex: Int) {
         val current = userDao.getUser() ?: return
         val trimmed = username.trim().ifEmpty { "Adventurer" }
         userDao.update(current.copy(username = trimmed, avatarIndex = avatarIndex))
+        scheduleCloudSync()
     }
 
     suspend fun saveTask(task: TaskEntity): Long {
-        return if (task.id == 0L) {
+        val id = if (task.id == 0L) {
             taskDao.insert(task)
         } else {
             taskDao.update(task)
             task.id
         }
+        scheduleCloudSync()
+        return id
     }
 
     suspend fun deleteTask(task: TaskEntity) {
         taskDao.delete(task)
+        scheduleCloudSync()
     }
 
     suspend fun toggleSubtask(task: TaskEntity, subtaskId: String) {
@@ -95,6 +109,7 @@ class LifeQuestRepository @Inject constructor(
             if (it.id == subtaskId) it.copy(isDone = !it.isDone) else it
         }
         taskDao.update(task.copy(subtasksSerialized = SubtaskSerializer.serialize(updated)))
+        scheduleCloudSync()
     }
 
     suspend fun completeTask(taskId: Long) {
@@ -170,6 +185,7 @@ class LifeQuestRepository @Inject constructor(
 
             evaluateAchievements()
         }
+        scheduleCloudSync()
     }
 
     suspend fun undoTaskCompletion(taskId: Long) {
@@ -232,30 +248,37 @@ class LifeQuestRepository @Inject constructor(
                 }
             }
         }
+        scheduleCloudSync()
     }
 
     suspend fun saveSkill(skill: SkillEntity): Long {
-        return if (skill.id == 0L) skillDao.insert(skill) else {
+        val id = if (skill.id == 0L) skillDao.insert(skill) else {
             skillDao.update(skill)
             skill.id
         }
+        scheduleCloudSync()
+        return id
     }
 
     suspend fun deleteSkill(skill: SkillEntity) {
         if (!skill.isCoreAttribute) {
             skillDao.delete(skill)
+            scheduleCloudSync()
         }
     }
 
     suspend fun saveHabit(habit: HabitEntity): Long {
-        return if (habit.id == 0L) habitDao.insert(habit) else {
+        val id = if (habit.id == 0L) habitDao.insert(habit) else {
             habitDao.update(habit)
             habit.id
         }
+        scheduleCloudSync()
+        return id
     }
 
     suspend fun deleteHabit(habit: HabitEntity) {
         habitDao.delete(habit)
+        scheduleCloudSync()
     }
 
     suspend fun toggleHabitForToday(habitId: Long) {
@@ -343,19 +366,38 @@ class LifeQuestRepository @Inject constructor(
                         )
                     )
                 }
+
+                val skillIds = SubtaskSerializer.parseCsvIds(habit.skillIdsCsv)
+                if (skillIds.isNotEmpty()) {
+                    val perSkillXp = max(10, existing.xpEarned / skillIds.size)
+                    skillDao.getSkillsByIds(skillIds).forEach { skill ->
+                        val res = RpgProgressionEngine.reverseSkillXp(skill.level, skill.currentXp, perSkillXp)
+                        skillDao.update(
+                            skill.copy(
+                                level = res.newLevel,
+                                currentXp = res.newCurrentXp,
+                                totalXp = max(0L, skill.totalXp - perSkillXp)
+                            )
+                        )
+                    }
+                }
             }
         }
+        scheduleCloudSync()
     }
 
     suspend fun saveReward(reward: RewardEntity): Long {
-        return if (reward.id == 0L) rewardDao.insertReward(reward) else {
+        val id = if (reward.id == 0L) rewardDao.insertReward(reward) else {
             rewardDao.updateReward(reward)
             reward.id
         }
+        scheduleCloudSync()
+        return id
     }
 
     suspend fun deleteReward(reward: RewardEntity) {
         rewardDao.deleteReward(reward)
+        scheduleCloudSync()
     }
 
     suspend fun redeemReward(reward: RewardEntity): Boolean {
@@ -375,6 +417,7 @@ class LifeQuestRepository @Inject constructor(
         }
         if (success) {
             _events.tryEmit(RpgEvent.Message("Redeemed \"${reward.title}\" for ${reward.goldCost} Gold!"))
+            scheduleCloudSync()
         } else {
             _events.tryEmit(RpgEvent.Message("Not enough Gold to redeem \"${reward.title}\"."))
         }

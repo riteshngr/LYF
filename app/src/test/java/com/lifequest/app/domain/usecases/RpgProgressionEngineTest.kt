@@ -29,9 +29,14 @@ class RpgProgressionEngineTest {
 
     @Test
     fun `rankForLevel returns expected progression titles`() {
-        assertEquals("Novice Squire", RpgProgressionEngine.rankForLevel(1))
-        assertEquals("Quest Seeker", RpgProgressionEngine.rankForLevel(4))
-        assertEquals("Shadow Ranger", RpgProgressionEngine.rankForLevel(7))
-        assertEquals("Mythic Legend", RpgProgressionEngine.rankForLevel(25))
+        assertEquals("E", RpgProgressionEngine.rankForLevel(1))
+        assertEquals("D", RpgProgressionEngine.rankForLevel(3))
+        assertEquals("C", RpgProgressionEngine.rankForLevel(6))
+        assertEquals("B", RpgProgressionEngine.rankForLevel(10))
+        assertEquals("A", RpgProgressionEngine.rankForLevel(15))
+        assertEquals("S", RpgProgressionEngine.rankForLevel(21))
+        assertEquals("SS", RpgProgressionEngine.rankForLevel(28))
+        assertEquals("SSS", RpgProgressionEngine.rankForLevel(36))
+        assertEquals("GOD", RpgProgressionEngine.rankForLevel(45))
     }
 }

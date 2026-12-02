@@ -7,6 +7,8 @@ import com.lifequest.app.data.entities.DailyActivityEntity
 import com.lifequest.app.data.entities.SkillEntity
 import com.lifequest.app.data.entities.TaskEntity
 import com.lifequest.app.data.entities.UserEntity
+import com.lifequest.app.data.remote.AuthState
+import com.lifequest.app.data.remote.GoogleAuthManager
 import com.lifequest.app.data.repositories.LifeQuestRepository
 import com.lifequest.app.domain.usecases.RpgProgressionEngine
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -28,26 +30,29 @@ data class DayActivityItem(
 data class HeroUiState(
     val isLoading: Boolean = true,
     val user: UserEntity = UserEntity(),
-    val rankTitle: String = "Novice Squire",
+    val rankTitle: String = "E",
     val xpForNextLevel: Int = 100,
     val levelProgress: Float = 0f,
     val attributes: List<SkillEntity> = emptyList(),
     val todayPendingTasks: List<TaskEntity> = emptyList(),
     val todayCompletedTasks: List<TaskEntity> = emptyList(),
-    val weeklyActivity: List<DayActivityItem> = emptyList()
+    val weeklyActivity: List<DayActivityItem> = emptyList(),
+    val authState: AuthState = AuthState.SignedOut
 )
 
 @HiltViewModel
 class HeroViewModel @Inject constructor(
-    private val repository: LifeQuestRepository
+    private val repository: LifeQuestRepository,
+    authManager: GoogleAuthManager
 ) : ViewModel() {
 
     val uiState: StateFlow<HeroUiState> = combine(
         repository.user,
         repository.skills,
         repository.tasks,
-        repository.dailyActivities
-    ) { user, skills, tasks, activities ->
+        repository.dailyActivities,
+        authManager.authState
+    ) { user, skills, tasks, activities, auth ->
         val safeUser = user ?: UserEntity()
         val xpNeeded = RpgProgressionEngine.xpRequiredForLevel(safeUser.level)
         val progress = (safeUser.currentXp.toFloat() / xpNeeded.toFloat()).coerceIn(0f, 1f)
@@ -82,7 +87,8 @@ class HeroViewModel @Inject constructor(
             attributes = skills.filter { it.isCoreAttribute }.take(6),
             todayPendingTasks = todayTasks.filter { !it.isCompleted },
             todayCompletedTasks = todayTasks.filter { it.isCompleted },
-            weeklyActivity = weekDays
+            weeklyActivity = weekDays,
+            authState = auth
         )
     }.stateIn(
         scope = viewModelScope,

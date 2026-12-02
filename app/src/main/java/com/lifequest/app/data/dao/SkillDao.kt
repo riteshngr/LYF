@@ -26,9 +26,15 @@ interface SkillDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertAll(skills: List<SkillEntity>)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(skills: List<SkillEntity>)
+
     @Update
     suspend fun update(skill: SkillEntity)
 
     @Delete
     suspend fun delete(skill: SkillEntity)
+
+    @Query("DELETE FROM skills")
+    suspend fun deleteAll()
 }

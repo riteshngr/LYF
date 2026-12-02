@@ -96,7 +96,7 @@ fun AchievementsScreen(
 private fun AchievementCard(ach: AchievementEntity) {
     val progress = (ach.currentProgress.toFloat() / ach.targetProgress.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
     QuestCard(
-        borderColor = if (ach.isUnlocked) LifeQuestColors.GoldPrimary.copy(alpha = 0.6f) else LifeQuestColors.CardBorder
+        borderColor = if (ach.isUnlocked) LifeQuestColors.GoldPrimary else LifeQuestColors.CardBorder
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -106,7 +106,7 @@ private fun AchievementCard(ach: AchievementEntity) {
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(if (ach.isUnlocked) LifeQuestColors.GoldGlow else LifeQuestColors.CardSurfaceAlt)
+                    .background(if (ach.isUnlocked) LifeQuestColors.GoldSurface else LifeQuestColors.CardSurfaceAlt)
                     .border(
                         1.dp,
                         if (ach.isUnlocked) LifeQuestColors.GoldPrimary else LifeQuestColors.CardBorder,
@@ -154,8 +154,8 @@ private fun AchievementCard(ach: AchievementEntity) {
         AnimatedXpProgressBar(
             progress = if (ach.isUnlocked) 1f else progress,
             height = 7.dp,
-            startColor = if (ach.isUnlocked) LifeQuestColors.GoldPrimary else LifeQuestColors.PurplePrimary,
-            endColor = if (ach.isUnlocked) LifeQuestColors.NeonGreen else LifeQuestColors.PurpleLight
+            startColor = if (ach.isUnlocked) LifeQuestColors.GoldPrimary else LifeQuestColors.BluePrimary,
+            endColor = if (ach.isUnlocked) LifeQuestColors.NeonGreen else LifeQuestColors.BlueLight
         )
     }
 }

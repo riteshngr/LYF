@@ -96,7 +96,7 @@ fun StatisticsScreen(
                         onClick = { viewModel.setPeriod(period) },
                         label = { Text(period.label) },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = LifeQuestColors.PurplePrimary,
+                            selectedContainerColor = LifeQuestColors.BluePrimary,
                             selectedLabelColor = LifeQuestColors.TextPrimary
                         )
                     )
@@ -112,7 +112,7 @@ fun StatisticsScreen(
                 StatKpiCard(
                     label = "Period XP",
                     value = "${state.totalXpInPeriod}",
-                    accent = LifeQuestColors.PurpleLight,
+                    accent = LifeQuestColors.BlueLight,
                     modifier = Modifier.weight(1f)
                 )
                 StatKpiCard(
@@ -155,7 +155,7 @@ fun StatisticsScreen(
                     )
                 }
                 Spacer(modifier = Modifier.height(12.dp))
-                ProvideChartStyle(m3ChartStyle(entityColors = listOf(LifeQuestColors.PurplePrimary))) {
+                ProvideChartStyle(m3ChartStyle(entityColors = listOf(LifeQuestColors.BluePrimary))) {
                     Chart(
                         chart = columnChart(),
                         chartModelProducer = xpProducer,
@@ -199,7 +199,7 @@ fun StatisticsScreen(
                                 progress = ratio,
                                 height = 7.dp,
                                 startColor = accent,
-                                endColor = accent.copy(alpha = 0.65f)
+                                endColor = accent
                             )
                         }
                     }

@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -45,7 +44,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -69,9 +67,9 @@ fun QuestCard(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(16.dp))
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(16.dp),
         color = containerColor,
         border = BorderStroke(1.dp, borderColor)
     ) {
@@ -87,8 +85,8 @@ fun AnimatedXpProgressBar(
     progress: Float,
     modifier: Modifier = Modifier,
     height: Dp = 10.dp,
-    startColor: Color = LifeQuestColors.PurplePrimary,
-    endColor: Color = LifeQuestColors.NeonGreen,
+    startColor: Color = LifeQuestColors.BluePrimary,
+    endColor: Color = LifeQuestColors.InfoCyan,
     trackColor: Color = LifeQuestColors.CardSurfaceAlt
 ) {
     val clamped = progress.coerceIn(0f, 1f)
@@ -97,6 +95,7 @@ fun AnimatedXpProgressBar(
         animationSpec = tween(durationMillis = 700, easing = FastOutSlowInEasing),
         label = "xp_progress"
     )
+    val fillColor = if (startColor == endColor) startColor else endColor
 
     Box(
         modifier = modifier
@@ -110,11 +109,7 @@ fun AnimatedXpProgressBar(
                 .fillMaxWidth(animatedProgress)
                 .height(height)
                 .clip(RoundedCornerShape(50))
-                .background(
-                    brush = Brush.horizontalGradient(
-                        colors = listOf(startColor, endColor)
-                    )
-                )
+                .background(fillColor)
         )
     }
 }
@@ -128,8 +123,8 @@ fun XpBadge(
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(50))
-            .background(LifeQuestColors.PurpleGlow)
-            .border(1.dp, LifeQuestColors.PurplePrimary.copy(alpha = 0.4f), RoundedCornerShape(50))
+            .background(LifeQuestColors.BlueSurface)
+            .border(1.dp, LifeQuestColors.BluePrimary, RoundedCornerShape(50))
             .padding(horizontal = 8.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(3.dp)
@@ -137,13 +132,13 @@ fun XpBadge(
         Icon(
             imageVector = Icons.Rounded.Bolt,
             contentDescription = null,
-            tint = LifeQuestColors.PurpleLight,
+            tint = LifeQuestColors.BlueLight,
             modifier = Modifier.size(14.dp)
         )
         Text(
             text = "$prefix$xp XP",
             style = MaterialTheme.typography.labelMedium,
-            color = LifeQuestColors.PurpleLight,
+            color = LifeQuestColors.BlueLight,
             fontWeight = FontWeight.Bold
         )
     }
@@ -158,8 +153,8 @@ fun GoldBadge(
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(50))
-            .background(LifeQuestColors.GoldGlow)
-            .border(1.dp, LifeQuestColors.GoldPrimary.copy(alpha = 0.45f), RoundedCornerShape(50))
+            .background(LifeQuestColors.GoldSurface)
+            .border(1.dp, LifeQuestColors.GoldPrimary, RoundedCornerShape(50))
             .padding(horizontal = 9.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -187,8 +182,8 @@ fun StreakBadge(
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(50))
-            .background(LifeQuestColors.FlameOrange.copy(alpha = 0.16f))
-            .border(1.dp, LifeQuestColors.FlameOrange.copy(alpha = 0.45f), RoundedCornerShape(50))
+            .background(LifeQuestColors.OrangeSurface)
+            .border(1.dp, LifeQuestColors.FlameOrange, RoundedCornerShape(50))
             .padding(horizontal = 10.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -217,8 +212,8 @@ fun PillChip(
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))
-            .background(color.copy(alpha = 0.14f))
-            .border(1.dp, color.copy(alpha = 0.35f), RoundedCornerShape(8.dp))
+            .background(LifeQuestColors.CardSurfaceAlt)
+            .border(1.dp, color, RoundedCornerShape(8.dp))
             .padding(horizontal = 8.dp, vertical = 3.dp)
     ) {
         Text(
@@ -253,7 +248,7 @@ fun SectionHeader(
                 Text(
                     text = actionLabel,
                     style = MaterialTheme.typography.labelLarge,
-                    color = LifeQuestColors.PurpleLight
+                    color = LifeQuestColors.BlueLight
                 )
             }
         }
@@ -280,14 +275,14 @@ fun EmptyStateView(
                 modifier = Modifier
                     .size(56.dp)
                     .clip(CircleShape)
-                    .background(LifeQuestColors.PurpleGlow)
-                    .border(1.dp, LifeQuestColors.PurplePrimary.copy(alpha = 0.4f), CircleShape),
+                    .background(LifeQuestColors.BlueSurface)
+                    .border(1.dp, LifeQuestColors.BluePrimary, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = LifeQuestColors.PurpleLight,
+                    tint = LifeQuestColors.BlueLight,
                     modifier = Modifier.size(28.dp)
                 )
             }
@@ -310,7 +305,7 @@ fun EmptyStateView(
                 Button(
                     onClick = onAction,
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = LifeQuestColors.PurplePrimary
+                        containerColor = LifeQuestColors.BluePrimary
                     ),
                     shape = RoundedCornerShape(12.dp)
                 ) {
@@ -326,19 +321,20 @@ fun AvatarBadge(
     avatarIndex: Int,
     level: Int,
     modifier: Modifier = Modifier,
-    size: Dp = 52.dp
+    size: Dp = 52.dp,
+    showLevelBadge: Boolean = true
 ) {
-    val gradients = listOf(
-        listOf(LifeQuestColors.PurplePrimary, LifeQuestColors.InfoCyan),
-        listOf(LifeQuestColors.NeonGreen, LifeQuestColors.InfoCyan),
-        listOf(LifeQuestColors.GoldPrimary, LifeQuestColors.FlameOrange),
-        listOf(LifeQuestColors.PurplePrimary, LifeQuestColors.GoldPrimary)
+    val bgColors = listOf(
+        LifeQuestColors.BluePrimary,
+        LifeQuestColors.BlueDark,
+        LifeQuestColors.InfoCyan,
+        LifeQuestColors.CardSurfaceAlt
     )
-    val palette = gradients[avatarIndex.mod(gradients.size)]
+    val bgColor = bgColors[avatarIndex.mod(bgColors.size)]
     val icons = listOf(
+        Icons.Rounded.Bolt,
         Icons.Rounded.Shield,
         Icons.Rounded.AutoAwesome,
-        Icons.Rounded.Bolt,
         Icons.Rounded.Star
     )
     val icon = icons[avatarIndex.mod(icons.size)]
@@ -351,8 +347,8 @@ fun AvatarBadge(
             modifier = Modifier
                 .size(size)
                 .clip(CircleShape)
-                .background(Brush.linearGradient(palette))
-                .border(2.dp, LifeQuestColors.GoldPrimary.copy(alpha = 0.7f), CircleShape),
+                .background(bgColor)
+                .border(2.dp, LifeQuestColors.BlueLight, CircleShape),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -362,20 +358,22 @@ fun AvatarBadge(
                 modifier = Modifier.size(size * 0.52f)
             )
         }
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .clip(CircleShape)
-                .background(LifeQuestColors.BgCharcoal)
-                .border(1.dp, LifeQuestColors.GoldPrimary, CircleShape)
-                .padding(horizontal = 5.dp, vertical = 1.dp)
-        ) {
-            Text(
-                text = "$level",
-                style = MaterialTheme.typography.labelSmall,
-                color = LifeQuestColors.GoldLight,
-                fontWeight = FontWeight.ExtraBold
-            )
+        if (showLevelBadge) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .clip(CircleShape)
+                    .background(LifeQuestColors.BgCharcoal)
+                    .border(1.dp, LifeQuestColors.GoldPrimary, CircleShape)
+                    .padding(horizontal = 5.dp, vertical = 1.dp)
+            ) {
+                Text(
+                    text = "$level",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = LifeQuestColors.GoldLight,
+                    fontWeight = FontWeight.ExtraBold
+                )
+            }
         }
     }
 }
@@ -386,7 +384,7 @@ fun LevelUpCelebrationDialog(
     rankTitle: String,
     onDismiss: () -> Unit
 ) {
-    val infiniteTransition = rememberInfiniteTransition(label = "level_up_glow")
+    val infiniteTransition = rememberInfiniteTransition(label = "level_up_pulse")
     val pulse by infiniteTransition.animateFloat(
         initialValue = 0.85f,
         targetValue = 1.15f,
@@ -399,7 +397,7 @@ fun LevelUpCelebrationDialog(
 
     Dialog(onDismissRequest = onDismiss) {
         QuestCard(
-            borderColor = LifeQuestColors.GoldPrimary,
+            borderColor = LifeQuestColors.BlueLight,
             containerColor = LifeQuestColors.CardSurface,
             contentPadding = 24.dp
         ) {
@@ -425,7 +423,7 @@ fun LevelUpCelebrationDialog(
                                 center.y + (radius * sin(angle)).toFloat()
                             )
                             drawLine(
-                                color = LifeQuestColors.GoldPrimary.copy(alpha = 0.5f),
+                                color = LifeQuestColors.GoldPrimary,
                                 start = start,
                                 end = end,
                                 strokeWidth = 4f
@@ -436,11 +434,8 @@ fun LevelUpCelebrationDialog(
                         modifier = Modifier
                             .size(72.dp)
                             .clip(CircleShape)
-                            .background(
-                                Brush.radialGradient(
-                                    listOf(LifeQuestColors.GoldPrimary, LifeQuestColors.PurplePrimary)
-                                )
-                            ),
+                            .background(LifeQuestColors.BluePrimary)
+                            .border(2.dp, LifeQuestColors.GoldPrimary, CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
@@ -468,14 +463,14 @@ fun LevelUpCelebrationDialog(
                 Spacer(modifier = Modifier.height(4.dp))
                 PillChip(
                     label = "Rank: $rankTitle",
-                    color = LifeQuestColors.NeonGreen
+                    color = LifeQuestColors.BlueLight
                 )
                 Spacer(modifier = Modifier.height(18.dp))
                 Button(
                     onClick = onDismiss,
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = LifeQuestColors.PurplePrimary
+                        containerColor = LifeQuestColors.BluePrimary
                     ),
                     shape = RoundedCornerShape(14.dp)
                 ) {

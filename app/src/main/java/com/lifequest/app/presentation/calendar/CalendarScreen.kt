@@ -89,7 +89,7 @@ fun CalendarScreen(
             Text(
                 text = state.selectedDate.format(monthFormatter),
                 style = MaterialTheme.typography.titleSmall,
-                color = LifeQuestColors.PurpleLight
+                color = LifeQuestColors.BlueLight
             )
         }
 
@@ -101,7 +101,7 @@ fun CalendarScreen(
                         onClick = { viewModel.setViewMode(mode) },
                         label = { Text(mode.label) },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = LifeQuestColors.PurplePrimary,
+                            selectedContainerColor = LifeQuestColors.BluePrimary,
                             selectedLabelColor = LifeQuestColors.TextPrimary
                         )
                     )
@@ -201,7 +201,7 @@ fun CalendarScreen(
                         Icon(
                             imageVector = if (task.isCompleted) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
                             contentDescription = null,
-                            tint = if (task.isCompleted) LifeQuestColors.NeonGreen else LifeQuestColors.PurpleLight
+                            tint = if (task.isCompleted) LifeQuestColors.NeonGreen else LifeQuestColors.BlueLight
                         )
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
@@ -248,7 +248,7 @@ fun CalendarScreen(
             item { SectionHeader(title = "Overdue (${state.overdueTasks.size})") }
             items(state.overdueTasks, key = { "cal_od_${it.id}" }) { task ->
                 QuestCard(
-                    borderColor = LifeQuestColors.DangerRed.copy(alpha = 0.5f),
+                    borderColor = LifeQuestColors.DangerRed,
                     onClick = { viewModel.toggleTask(task) },
                     contentPadding = 12.dp
                 ) {
@@ -279,7 +279,7 @@ fun CalendarScreen(
                             modifier = Modifier.weight(1f)
                         )
                         task.dueDateMillis?.let {
-                            PillChip(label = DateUtils.formatShortDate(it), color = LifeQuestColors.PurpleLight)
+                            PillChip(label = DateUtils.formatShortDate(it), color = LifeQuestColors.BlueLight)
                         }
                     }
                 }
@@ -305,14 +305,14 @@ private fun CalendarDayCell(
             .clickable(onClick = onClick)
             .background(
                 when {
-                    isSelected -> LifeQuestColors.PurplePrimary
-                    isToday -> LifeQuestColors.PurpleGlow
-                    else -> LifeQuestColors.BgCharcoal.copy(alpha = 0f)
+                    isSelected -> LifeQuestColors.BluePrimary
+                    isToday -> LifeQuestColors.BlueSurface
+                    else -> androidx.compose.ui.graphics.Color.Transparent
                 }
             )
             .border(
                 width = if (isToday && !isSelected) 1.dp else 0.dp,
-                color = if (isToday && !isSelected) LifeQuestColors.PurplePrimary else LifeQuestColors.BgCharcoal.copy(alpha = 0f),
+                color = if (isToday && !isSelected) LifeQuestColors.BluePrimary else androidx.compose.ui.graphics.Color.Transparent,
                 shape = RoundedCornerShape(10.dp)
             )
             .padding(horizontal = 8.dp, vertical = 6.dp)
@@ -328,7 +328,7 @@ private fun CalendarDayCell(
             modifier = Modifier
                 .size(5.dp)
                 .clip(CircleShape)
-                .background(if (hasMarker) LifeQuestColors.NeonGreen else LifeQuestColors.BgCharcoal.copy(alpha = 0f))
+                .background(if (hasMarker) LifeQuestColors.NeonGreen else androidx.compose.ui.graphics.Color.Transparent)
         )
     }
 }

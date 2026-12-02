@@ -15,11 +15,17 @@ interface HabitDao {
     @Query("SELECT * FROM habits ORDER BY id ASC")
     fun observeAllHabits(): Flow<List<HabitEntity>>
 
+    @Query("SELECT * FROM habits ORDER BY id ASC")
+    suspend fun getAllHabits(): List<HabitEntity>
+
     @Query("SELECT * FROM habits WHERE id = :id")
     suspend fun getHabitById(id: Long): HabitEntity?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(habit: HabitEntity): Long
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAllHabits(habits: List<HabitEntity>)
 
     @Update
     suspend fun update(habit: HabitEntity)
@@ -27,8 +33,14 @@ interface HabitDao {
     @Delete
     suspend fun delete(habit: HabitEntity)
 
+    @Query("DELETE FROM habits")
+    suspend fun deleteAllHabits()
+
     @Query("SELECT * FROM habit_completions ORDER BY epochDay DESC")
     fun observeAllCompletions(): Flow<List<HabitCompletionEntity>>
+
+    @Query("SELECT * FROM habit_completions")
+    suspend fun getAllCompletions(): List<HabitCompletionEntity>
 
     @Query("SELECT * FROM habit_completions WHERE habitId = :habitId ORDER BY epochDay DESC")
     suspend fun getCompletionsForHabit(habitId: Long): List<HabitCompletionEntity>
@@ -39,6 +51,12 @@ interface HabitDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertCompletion(completion: HabitCompletionEntity)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAllCompletions(completions: List<HabitCompletionEntity>)
+
     @Query("DELETE FROM habit_completions WHERE habitId = :habitId AND epochDay = :epochDay")
     suspend fun deleteCompletion(habitId: Long, epochDay: Long)
+
+    @Query("DELETE FROM habit_completions")
+    suspend fun deleteAllCompletions()
 }
